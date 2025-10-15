@@ -1,0 +1,84 @@
+/* Regular */
+@font-face {
+  font-family: 'SF Regular';
+  src: url('/font/SFProText-Regular.ttf') format('truetype');
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: 'SF Semibold';
+  src: url('/font/SFProText-Semibold.ttf') format('truetype');
+  font-weight: bold;
+}
+
+:root {
+  --main-font: 'SF Regular';
+  --accent-font: 'SF Semibold';
+
+  color: rgba(0, 0, 0, 0.88);
+  --primaryColor: rgba(255, 255, 255, 1);
+  --colorBgLayout: rgba(245, 245, 245, 1);
+  --colorBgContainer: rgba(255, 255, 255, 1);
+  --colorBorder: rgba(217, 217, 217, 1);
+  --colorTextPlaceholder: rgba(0, 0, 0, 0.25);
+  --activeColor:rgba(22, 119, 255, 1);
+  --colorError: rgba(255, 77, 79, 1);
+  --colorSuccses: rgb(187, 255, 77);
+  --activeShadow: 0px 0px 0px 2px rgba(5, 145, 255, 0.1);
+  --primaryShadow: 0px 2px 0px 0px rgba(5, 145, 255, 0.1);
+}
+
+body {
+  font-family: var(--main-font);
+  line-height: 24px;
+  text-align: center;
+  background-color: var(--colorBgLayout);
+}
+
+h3 {
+  font-family: var(--accent-font);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+#root {
+  justify-items: center;
+  align-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.auth-component {
+  display: grid;
+  gap: 24px;
+
+  padding: 32px;
+
+  border-radius: 6px;
+  background-color: var(--colorBgContainer);
+}
+
+.auth-component {
+  max-width: 440px;
+}
+
+.auth-component .info {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.auth-component .info img {
+  padding: 20px 0;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.error {
+  color: var(--colorError);
+  font-size: 14px;
+  text-align: start;
+}

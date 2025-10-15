@@ -1,0 +1,21 @@
+button {
+    width: 100%;
+    max-height: 40px;
+    padding: 8px 0;
+
+    font-size: 16px;
+    line-height: inherit;
+
+    color: var(--primaryColor);
+    background-color: var(--activeColor);
+    box-shadow: var(--primaryShadow);
+    border-radius: 8px;
+}
+
+button:disabled {
+    color: var(--colorTextPlaceholder);
+    background-color: var(--colorBgLayout);
+    border: 1px solid var(--colorBorder);
+    box-shadow: unset;
+}
+
