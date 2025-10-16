@@ -33,7 +33,7 @@ function EmailPasswordStage({ onSubmit, error, isPending }: EmailPasswordProps) 
             <form className="auth-form" onSubmit={handleSubmit}>
                 <Input type='email' name="email" placeholder="Email" iconSlot={<img src="img/UserOutlined.svg" alt="user.svg" />} value={data.email} onChange={hangleDataChange} />
                 <Input type='password' name="password" placeholder="Password" iconSlot={<img src="img/LockOutlined.svg" alt="lock.svg" />} value={data.password} onChange={hangleDataChange} />
-                <Button disabled={isPending || !data.email || !data.password} type='submit'>Log in</Button>
+                <Button disabled={isPending || !data.email || !data.password} variant='basic'>Log in</Button>
             </form>
             {error && <p className="error">{error.message}</p>}
         </div>

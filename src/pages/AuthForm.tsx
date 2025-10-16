@@ -3,7 +3,7 @@ import TwoFactorStage from "../components/form/TwoFactorStage";
 import { useAuthFlow } from "../hook/useAuthFlow";
 
 function AuthForm() {
-    const { stage, emailPasswordError, isEmailPasswordPending, handleEmailPasswordSubmit, handleTwoFactorSubmit, twoFactorError, isTwoFactorPending, isTwoFactorExpired, getNewTwoFactorCode } = useAuthFlow()
+    const { stage, backFirstStage, emailPasswordError, isEmailPasswordPending, handleEmailPasswordSubmit, handleTwoFactorSubmit, twoFactorError, isTwoFactorPending, isTwoFactorExpired, getNewTwoFactorCode } = useAuthFlow()
 
     return (
         <>
@@ -12,7 +12,7 @@ function AuthForm() {
             )}
 
             {stage === 'two_factor' && (
-                <TwoFactorStage onSubmit={handleTwoFactorSubmit} error={twoFactorError} isPending={isTwoFactorPending} isTwoFactorExpired={isTwoFactorExpired} getNewTwoFactorCode={getNewTwoFactorCode} />
+                <TwoFactorStage onChange={backFirstStage} onSubmit={handleTwoFactorSubmit} error={twoFactorError} isPending={isTwoFactorPending} isTwoFactorExpired={isTwoFactorExpired} getNewTwoFactorCode={getNewTwoFactorCode} />
             )}
 
             {stage === 'success' && (

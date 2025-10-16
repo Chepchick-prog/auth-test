@@ -63,12 +63,13 @@ h3 {
 }
 
 .auth-component .info {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 4px;
 }
 
-.auth-component .info img {
+.auth-component .info .logo {
   padding: 20px 0;
 }
 

@@ -46,6 +46,10 @@ export const useAuthFlow = () => {
         setTwoFactorError(null)
     }
 
+    const backFirstStage = (stage: Stages) => {
+        setStage(stage)
+    }
+
     useEffect(() => {
         if (stage === 'two_factor') {
             if (twoFactorExpiredTimer) {
@@ -58,5 +62,5 @@ export const useAuthFlow = () => {
         }
     }, [stage, isTwoFactorPending])
 
-    return { stage, emailPasswordError, isEmailPasswordPending, handleEmailPasswordSubmit, handleTwoFactorSubmit, twoFactorError, isTwoFactorPending, isTwoFactorExpired, getNewTwoFactorCode }
+    return { stage, backFirstStage, emailPasswordError, isEmailPasswordPending, handleEmailPasswordSubmit, handleTwoFactorSubmit, twoFactorError, isTwoFactorPending, isTwoFactorExpired, getNewTwoFactorCode }
 }

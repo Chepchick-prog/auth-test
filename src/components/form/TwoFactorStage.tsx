@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import Button from "../ui/Button/Button";
 import { CodeInput } from "../ui/CodeInput/CodeInput";
+import type { Stages } from "../../pages/types";
 
 interface TwoFactorProps {
+    onChange: (stage: Stages) => void
     onSubmit: (code: string) => void
     error: any
     isPending: boolean
@@ -10,7 +12,7 @@ interface TwoFactorProps {
     getNewTwoFactorCode: () => void
 }
 
-function TwoFactorStage({ onSubmit, error, isPending, isTwoFactorExpired, getNewTwoFactorCode }: TwoFactorProps) {
+function TwoFactorStage({onChange, onSubmit, error, isPending, isTwoFactorExpired, getNewTwoFactorCode }: TwoFactorProps) {
     const [code, setCode] = useState<string[]>(['', '', '', '', '', ''])
     const [localError, setLocalError] = useState(error)
 
@@ -36,20 +38,24 @@ function TwoFactorStage({ onSubmit, error, isPending, isTwoFactorExpired, getNew
 
     const handleNewTwoFactorCode = () => {
         setCode(['', '', '', '', '', ''])
+        if(localError) {
+            setLocalError(null)
+        }
         getNewTwoFactorCode()
     }
 
     return (
         <div className="auth-component">
             <div className="info">
-                <img src="img/LogoImage.png" alt="Logo" />
+                <Button onClick={() => onChange('email_password')} variant="icon" className="icon-btn"><img src="img/ArrowLeftOutlined.svg" alt="icon.svg"/></Button>
+                <img className="logo" src="img/LogoImage.png" alt="Logo" />
                 <h3>Two-Factor Authentication</h3>
                 <p>Enter the 6-digit code from the Google Authenticator app</p>
             </div>
             <form className="auth-form" onSubmit={handleSubmit}>
                 <CodeInput error={localError} code={code} onChange={handleCodeChange} codeLength={6}/>
-                {isCodeValid && !isTwoFactorExpired && <Button disabled={isPending} type='submit'>Continue</Button>}
-                {isTwoFactorExpired && <Button onClick={handleNewTwoFactorCode} type='button'>Get new</Button>}
+                {isCodeValid && !isTwoFactorExpired && <Button disabled={isPending || localError} variant='basic'>Continue</Button>}
+                {isTwoFactorExpired && <Button onClick={handleNewTwoFactorCode} variant='basic'>Get new</Button>}
             </form>
         </div>
     )

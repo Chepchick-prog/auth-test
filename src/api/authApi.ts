@@ -3,10 +3,9 @@ import type { TwoFactorRequest, TwoFactorResponse } from "../pages/types";
 
 export const authApi = {
   initiateAuth: async (email: string, password: string): Promise<EmailPasswordResponse> => {
-    // Имитация задержки сети
+
     await new Promise(resolve => setTimeout(resolve, 1500));
 
-    // Тестовые сценарии
     if (email === '401@test.com') {
       const error: any = new Error('Invalid credentials');
       error.status = 401;
@@ -25,7 +24,6 @@ export const authApi = {
       throw error;
     }
 
-    // Успешный ответ
     return {
       isSuccess: true,
       requires2fa: true
